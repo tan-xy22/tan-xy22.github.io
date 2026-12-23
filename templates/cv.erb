@@ -1,0 +1,62 @@
+<div class="row">
+  <div class="col-sm-3">
+    <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents">
+      <ol class="toc-list"><% @cv['sections'].each_with_index do |section, index| %>
+        <li class="toc-list-item"><a class="toc-link node-name--H3" href="#section-<%= index %>"><%= h section['title'] %></a></li>
+      <% end %></ol>
+    </nav>
+  </div>
+  <div class="col-sm-9"><div class="post">
+    <header class="post-header">
+      <h1 class="post-title">CV
+        <% if @cv['pdf'] %><a class="float-right" href="<%= url(@cv['pdf']) %>" aria-label="Download CV (PDF)"><i class="fa-solid fa-file-pdf"></i></a><% end %>
+      </h1>
+      <% if @cv['description'] %><p class="post-description"><%= h @cv['description'] %></p><% end %>
+    </header>
+    <article class="cv">
+      <% @cv['sections'].each_with_index do |section, index| %>
+        <a class="anchor" id="section-<%= index %>"></a>
+        <section class="card mt-3 p-3">
+          <h3 class="card-title font-weight-medium"><%= h section['title'] %></h3>
+          <% if section['contact'] %>
+            <table class="table table-cv table-sm table-borderless"><tbody>
+              <% section['contact'].each do |key,value| %><tr><td class="p-1 pr-2 font-weight-bold"><%= h key %></td><td class="p-1 pl-2 font-weight-light"><%= h value %></td></tr><% end %>
+            </tbody></table>
+          <% elsif section['text'] %>
+            <p><%= h section['text'] %></p>
+          <% elsif section['lines'] %>
+            <div class="card-text font-weight-light"><% section['lines'].each do |line| %>
+              <div class="py-2"><% if line['icon'] %><i class="<%= h line['icon'] %>"></i> <% end %><strong><%= h line['label'] %></strong> <%= h line['value'] %></div>
+            <% end %></div>
+          <% else %>
+            <ul class="card-text font-weight-light list-group list-group-flush">
+              <% section['entries'].each do |entry| %>
+                <li class="list-group-item">
+                  <% if entry['icon'] %>
+                    <i class="<%= h entry['icon'] %>"></i> <strong><%= h entry['title'] %></strong>
+                    <% if entry['issuer'] %> - <em><%= h entry['issuer'] %></em> (<%= h entry['year'] %>)<% end %>
+                    <% if entry['description'] %><p><%= h entry['description'] %></p><% end %>
+                  <% else %>
+                    <div class="row">
+                      <div class="col-sm-2 text-center date-column"><table class="table-cv"><tbody>
+                        <tr><td><span class="badge font-weight-bold danger-color-dark text-uppercase align-middle"><%= h entry['period'] %></span></td></tr>
+                        <% if entry['location'] %><tr><td><p class="location"><i class="fa-solid fa-location-dot iconlocation"></i> <%= h entry['location'] %></p></td></tr><% end %>
+                      </tbody></table></div>
+                      <div class="col-sm-10 mt-2 mt-md-0">
+                        <h6 class="title font-weight-bold ml-1 ml-md-4"><% if entry['url'] %><a href="<%= url(entry['url']) %>"><%= h entry['title'] %></a><% else %><%= h entry['title'] %><% end %></h6>
+                        <% Array(entry['subtitles']).each do |subtitle| %><h6 class="ml-1 ml-md-4" style="font-size: 0.95rem"><%= h subtitle %></h6><% end %>
+                        <% Array(entry['italic_subtitles']).each do |subtitle| %><h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic"><%= h subtitle %></h6><% end %>
+                        <% if entry['description'] %><p class="ml-1 ml-md-4"><%= h entry['description'] %></p><% end %>
+                        <% if entry['items'] %><ul class="items"><% entry['items'].each do |item| %><li><span class="item"><%= h item %></span></li><% end %></ul><% end %>
+                      </div>
+                    </div>
+                  <% end %>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+        </section>
+      <% end %>
+    </article>
+  </div></div>
+</div>

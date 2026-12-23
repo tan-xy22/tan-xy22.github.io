@@ -1,0 +1,17 @@
+- year: 2025
+  slug: ruled-surfaces
+  title: Local geometry of ruled surfaces
+  authors:
+    - Your Name
+  preview: assets/helicoid.svg
+  preview_alt: A helicoid
+  venue:
+  status:
+  arxiv:
+  abstract: 'These expository notes examine ruled surfaces through the example of the helicoid. We compute the induced metric and explain how the condition $H=0$ captures minimality.'
+  bib: |
+    @unpublished{ruled-surfaces,
+      author = {Your Name},
+      title = {Local geometry of ruled surfaces},
+      year = {2025}
+    }

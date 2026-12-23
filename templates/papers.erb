@@ -1,0 +1,33 @@
+<header class="post-header">
+  <h1 class="post-title">papers</h1>
+  <p class="post-description">Papers in reverse chronological order.</p>
+</header>
+<article>
+  <div class="publications">
+    <% @papers.group_by { |paper| paper.fetch('year').to_i }.sort_by(&:first).reverse_each do |year, papers| %>
+      <h2 class="bibliography"><%= year %></h2>
+      <ol class="bibliography">
+        <% papers.each do |paper| %>
+          <% @paper = paper %>
+          <li>
+            <div class="row">
+              <div class="col col-sm-2 abbr">
+                <% if paper['preview'] %>
+                  <figure><picture>
+                    <img class="preview z-depth-1 rounded" src="<%= url(paper['preview']) %>" width="100%" height="auto" alt="<%= h(paper['preview_alt'] || paper['title']) %>">
+                  </picture></figure>
+                <% end %>
+              </div>
+              <div class="col-sm-8" id="<%= h paper['slug'] %>">
+                <div class="title"><a href="<%= url("papers/#{paper['slug']}/") %>"><%= h paper['title'] %></a></div>
+                <div class="author"><%= render('authors') %></div>
+                <div class="periodical"><%= render('periodical') %></div>
+                <%= render('links') %>
+              </div>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+    <% end %>
+  </div>
+</article>

@@ -1,0 +1,27 @@
+<header class="post-header">
+  <% first, rest = @profile.fetch('name').split(' ', 2) %>
+  <h1 class="post-title"><span class="font-weight-bold"><%= h first %></span> <%= h rest %></h1>
+  <p class="desc"><%= h @profile['school'] %><br><a href="mailto:<%= h @profile['email'] %>"><%= h @profile['email'] %></a></p>
+</header>
+<article>
+  <div class="profile float-right">
+    <figure><picture><img class="img-fluid z-depth-1 rounded" src="<%= url(@profile['image']) %>" width="100%" height="auto" alt="<%= h @profile['image_alt'] %>"></picture></figure>
+    <% if @profile['caption'] %><div class="more-info"><p><%= h @profile['caption'] %></p></div><% end %>
+  </div>
+  <div class="clearfix">
+    <% @profile['biography'].each do |paragraph| %><p><%= h paragraph %></p><% end %>
+  </div>
+  <h2>news</h2>
+  <div class="news">
+    <div class="table-responsive">
+      <table class="table table-sm table-borderless">
+        <% @news.sort_by { |item| item.fetch('date') }.reverse_each do |item| %>
+          <tr>
+            <th scope="row" style="width: 20%"><time datetime="<%= h item['date'] %>"><%= Date.iso8601(item['date']).strftime('%b %d, %Y') %></time></th>
+            <td><%= h item['text'] %> <% if item['url'] %><a href="<%= url(item['url']) %>"><%= h item['link'] %></a><% end %></td>
+          </tr>
+        <% end %>
+      </table>
+    </div>
+  </div>
+</article>

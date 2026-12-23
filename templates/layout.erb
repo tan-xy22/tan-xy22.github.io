@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= h @title %> · <%= h @profile['name'] %></title>
+  <script src="<%= url('assets/theme.js') %>"></script>
+  <link rel="stylesheet" href="<%= url('assets/al-folio-base.css') %>">
+  <link rel="stylesheet" href="<%= url('assets/fonts/fonts.css') %>">
+  <link rel="stylesheet" href="<%= url('assets/fontawesome/css/all.min.css') %>">
+  <% if @section == 'CV' %><link rel="stylesheet" href="<%= url('assets/tocbot.css') %>"><% end %>
+  <link rel="stylesheet" href="<%= url('assets/al-folio.css') %>">
+  <% if @section == 'CV' %><link rel="stylesheet" href="<%= url('assets/al-folio-cv.css') %>"><% end %>
+  <link rel="stylesheet" href="<%= url('assets/style.css') %>">
+  <link rel="stylesheet" href="<%= url('assets/katex/katex.min.css') %>">
+  <script defer src="<%= url('assets/katex/katex.min.js') %>"></script>
+  <script defer src="<%= url('assets/katex/auto-render.min.js') %>"></script>
+  <script defer src="<%= url('assets/math.js') %>"></script>
+  <script defer src="<%= url('assets/navigation.js') %>"></script>
+</head>
+<body class="fixed-top-nav">
+  <header>
+    <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" aria-label="Main navigation">
+      <div class="container">
+        <% unless @section == 'About' %>
+          <% first, rest = @profile.fetch('name').split(' ', 2) %>
+          <a class="navbar-brand title font-weight-lighter" href="<%= url('') %>"><span class="font-weight-bold"><%= h first %></span> <%= h rest %></a>
+        <% end %>
+        <button class="navbar-toggler collapsed navbar-toggler-main" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="sr-only">Toggle navigation</span><span class="icon-bar top-bar"></span><span class="icon-bar middle-bar"></span><span class="icon-bar bottom-bar"></span>
+        </button>
+        <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
+          <ul class="navbar-nav navbar-menu-list flex-nowrap">
+            <% {'About'=>'','Papers'=>'papers/','CV'=>'cv/','Workshops & Conferences'=>'workshops/'}.each do |label,path| %>
+              <li class="nav-item <%= 'active' if label == @section %>">
+                <a class="nav-link" href="<%= url(path) %>" <%= 'aria-current="page"' if label == @section %>><%= h(label == 'CV' ? label : label.downcase) %></a>
+              </li>
+            <% end %>
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" aria-label="Change color theme" title="Change color theme">
+                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <progress id="progress" value="0" max="100" aria-label="Reading progress"></progress>
+  </header>
+  <main class="container mt-5">
+    <% if @section == 'CV' %>
+      <%= @body %>
+    <% else %>
+      <div class="post"><%= @body %></div>
+    <% end %>
+  </main>
+  <footer class="fixed-bottom">
+    <div class="container mt-0">© Copyright <%= Date.today.year %> <%= h @profile['name'] %>. Theme based on <a href="https://github.com/alshedivat/al-folio">al-folio</a>. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>.</div>
+  </footer>
+</body>
+</html>

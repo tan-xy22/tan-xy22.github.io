@@ -1,0 +1,1 @@
+<% Array(@paper['authors']).each_with_index do |author, index| %><%= ', ' if index > 0 %><% if author == @profile['name'] %><em><%= h author %></em><% else %><%= h author %><% end %><% end %>

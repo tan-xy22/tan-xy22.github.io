@@ -1,0 +1,20 @@
+<header class="post-header"><h1 class="post-title">workshops &amp; conferences</h1></header>
+<article class="archive">
+  <h2>Talks</h2>
+  <hr>
+  <% @workshops['talks'].each do |talk| %>
+    <div class="list__item">
+      <article class="archive__item" id="<%= h talk['id'] %>">
+        <h2 class="archive__item-title"><%= h talk['title'] %></h2>
+        <p><i><%= h talk['event'] %></i>, <%= h talk['date'] %></p>
+        <div class="archive__item-excerpt"><p><%= h talk['abstract'] %></p></div>
+        <a href="<%= url(talk['pdf']) %>">Download lecture notes (PDF)</a>
+      </article>
+    </div>
+  <% end %>
+  <h2>Attended Workshops &amp; Conferences</h2>
+  <hr>
+  <ul>
+    <% @workshops['attended'].each do |event| %><li><%= h event['name'] %>, <%= h event['date'] %></li><% end %>
+  </ul>
+</article>

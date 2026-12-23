@@ -1,0 +1,9 @@
+<div class="links">
+  <% if @paper['bib'] %><button type="button" class="bibtex btn btn-sm z-depth-0" aria-expanded="false" aria-controls="bib-<%= h @paper['slug'] %>">Bib</button><% end %>
+  <% if @paper['arxiv'] %><a class="btn btn-sm z-depth-0" href="<%= url(@paper['arxiv']) %>">arXiv</a><% end %>
+</div>
+<% if @paper['bib'] %>
+  <div class="bibtex hidden" id="bib-<%= h @paper['slug'] %>" hidden>
+    <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><%= h @paper['bib'] %></code></pre></figure>
+  </div>
+<% end %>

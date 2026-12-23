@@ -1,0 +1,184 @@
+---
+pdf: assets/example-cv.pdf
+description: Curriculum vitae.
+sections:
+- title: Contact Information
+  contact:
+    Name: Albert Einstein
+    Professional Title: Scientist
+    Email: einstein@example.com
+    Location: 2712 Broadway St, San Francisco, California CA 94115
+- title: Professional Summary
+  text: A German-born theoretical physicist, widely ranked among the greatest and
+    most influential scientists of all time
+- title: Experience
+  entries:
+  - period: 2014 - 2015
+    location: Zurich, Switzerland
+    title: Lead Organizer
+    items:
+    - Awarded ‘Climate Hero’ award by Greenpeace for my efforts organizing the march.
+    - Men of the year 2014 by Time magazine
+    subtitles:
+    - People's Climate March
+    italic_subtitles:
+    - Lead organizer for the New York City branch of the People’s Climate March, the
+      largest climate march in history.
+  - period: 1933 - 1955
+    location: Princeton University, NJ
+    title: Professor of Theoretical Physics
+    items:
+    - Relativity
+    - Description 2.
+    subtitles:
+    - Institute for Advanced Study, Princeton University
+    italic_subtitles:
+    - Teaching at Palmer Physical Laboratory (now 302 Frist Campus Center). While
+      not a professor at Princeton, I associated with the physics professors and continued
+      to give lectures on campus.
+  - period: 1933 - 1933
+    location: Pasadena, California, US
+    title: Visiting Professor
+    items:
+    - Description 1.
+    - Description 2.
+    subtitles:
+    - California Institute of Technology
+  - period: 1917 - 1933
+    location: Berlin, Germany
+    title: Director
+    subtitles:
+    - Kaiser Wilhelm Institute for Physics
+  - period: 1911 - 1917
+    location: Prague, Czechoslovakia
+    title: Professor of Theoretical Physics
+    subtitles:
+    - Karl-Ferdinand University
+  - period: 1909 - 1911
+    location: Zurich, Switzerland
+    title: Associate Professor of Theoretical Physics
+    subtitles:
+    - University of Zurich
+- title: Education
+  entries:
+  - period: 1900 - 1905
+    location: Zurich, Switzerland
+    title: PhD
+    url: https://www.uzh.ch/
+    items:
+    - Theory of Relativity
+    - Description 1.
+    - Description 2.
+    subtitles:
+    - University of Zurich
+    italic_subtitles:
+    - Physics
+  - period: 1896 - 1900
+    location: Zurich, Switzerland
+    title: Federal teaching diploma
+    items:
+    - Description 1.
+    - Description 2.
+    subtitles:
+    - Eidgenössische Technische Hochschule
+    italic_subtitles:
+    - Physics
+- title: Awards
+  entries:
+  - period: '1921'
+    title: Nobel Prize in Physics
+    url: https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/
+    description: The Nobel Prizes are five separate prizes that, according to Alfred
+      Nobel’s will of 1895, are awarded to ‘those who, during the preceding year,
+      have conferred the greatest benefit to humankind.’
+    subtitles:
+    - Royal Swedish Academy of Sciences
+  - period: '2029'
+    title: Max Planck Medal
+    description: Awarded for outstanding scientific achievement
+    subtitles:
+    - German Physical Society
+- title: Publications
+  entries:
+  - period: '1905'
+    title: Zur Elektrodynamik bewegter Körper
+    url: https://en.wikisource.org/wiki/Translation:On_the_Electrodynamics_of_Moving_Bodies
+    description: It concerned an interpretation of the Michelson–Morley experiment
+      and the properties of light and time. Special relativity incorporates the principle
+      that the speed of light is the same for all inertial observers regardless of
+      the state of motion of the source.
+    italic_subtitles:
+    - Annalen der Physik
+  - period: '1905'
+    title: Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen
+      Gesichtspunkt
+    url: https://de.wikisource.org/wiki/%C3%9Cber_einen_die_Erzeugung_und_Verwandlung_des_Lichtes_betreffenden_heuristischen_Gesichtspunkt
+    description: In the second paper, he applied the quantum theory to light to explain
+      the photoelectric effect. In particular, he used the idea of light quanta (photons)
+      to explain experimental results, but stressed the importance of the experimental
+      results. The importance of his work on the photoelectric effect earned him the
+      Nobel Prize in Physics in 1921.
+    italic_subtitles:
+    - Annalen der Physik
+  - period: '1916'
+    title: Die Grundlage der allgemeinen Relativitätstheorie
+    url: https://de.wikisource.org/wiki/Die_Grundlage_der_allgemeinen_Relativit%C3%A4tstheorie
+    description: The publication of the theory of general relativity made him internationally
+      famous. He was professor of physics at the universities of Zurich (1909–1911)
+      and Prague (1911–1912), before he returned to ETH Zurich (1912–1914).
+    italic_subtitles:
+    - Annalen der Physik
+- title: Skills
+  lines:
+  - label: 'Physics (Master):'
+    value: Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography,
+      Quantum Communication, Quantum Teleportation
+    icon: fa-solid fa-hashtag
+- title: Languages
+  lines:
+  - label: 'German :'
+    value: Native speaker
+  - label: 'English :'
+    value: Fluent
+- title: Interests
+  lines:
+  - label: 'Physics:'
+    value: Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography,
+      Quantum Communication, Quantum Teleportation
+    icon: fa-solid fa-tag
+- title: Certificates
+  entries:
+  - icon: fa-solid fa-location-dot
+    title: Machine Learning
+    issuer: Stanford University
+    year: '2018'
+  - icon: fa-solid fa-tag
+    title: Quantum Computing
+    issuer: Stanford University
+    year: '2018'
+  - icon: fa-solid fa-envelope
+    title: Quantum Information
+    issuer: Stanford University
+    year: '2018'
+- title: Projects
+  entries:
+  - period: 2018 - 2018
+    title: Quantum Computing
+    description: Quantum computing is the use of quantum-mechanical phenomena such
+      as superposition and entanglement to perform computation. Computers that perform
+      quantum computations are known as quantum computers.
+    items:
+    - Quantum Teleportation
+    - Quantum Cryptography
+- title: References
+  entries:
+  - icon: fa-solid fa-laptop
+    title: Professor John Doe
+    description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
+      condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum
+      nunc magna at sem. Sed in risus ac felis varius blandit.
+  - icon: fa-solid fa-thumbtack
+    title: Professor Jane Smith
+    description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
+      condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum
+      nunc magna at sem. Sed in risus ac felis varius blandit.

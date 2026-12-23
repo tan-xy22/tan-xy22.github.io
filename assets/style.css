@@ -1,0 +1,29 @@
+/* Publication controls use the al-folio bibliography button style. */
+.publications .links button.btn,
+.paper-links .links a.btn {
+  color: var(--global-text-color);
+  border: 1px solid var(--global-text-color);
+  padding: .25rem 1rem;
+  margin-left: 0;
+}
+.publications .links button.btn:hover,
+.paper-links .links a.btn:hover {
+  color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+}
+.publications .title a { color: inherit; }
+.publications .title a:hover { color: var(--global-hover-color); }
+.publications .bibtex[hidden] { display: none; }
+
+/* AcademicPages archive item typography within the shared al-folio layout. */
+.archive .list__item .archive__item-title {
+  margin: 2em 0 .25em;
+  font-size: 1.25em;
+  font-weight: bold;
+  line-height: 1.2;
+}
+.archive .archive__item-excerpt { margin-top: 0; font-size: .75em; }
+.archive .archive__item a { text-decoration: underline; }
+.archive .archive__item { scroll-margin-top: 66px; }
+.archive > h2:not(:first-child) { margin-top: 2em; }
+.cv .table-cv .badge { min-width: 75px; }

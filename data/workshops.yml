@@ -1,0 +1,10 @@
+talks:
+  - id: curvature
+    title: Curvature and symmetry
+    event: Geometry Seminar
+    date: June 4, 2025
+    abstract: 'Using the helicoid as a running example, we explore how symmetry simplifies the computation of mean curvature $H$.'
+    pdf: assets/minimal-surfaces.pdf
+attended:
+  - name: Workshop on Geometric Analysis
+    date: May 12–16, 2025
